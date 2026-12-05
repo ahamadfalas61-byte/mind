@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d526d">
+<meta name="description" content="MindCare - Sinhala and English mental wellbeing self-check. Educational screening, not a diagnosis.">
+<title>MindCare | Mental Wellbeing Check</title>
+<style>
+:root{--navy:#183b52;--blue:#287da0;--teal:#3d9b8f;--ink:#203746;--muted:#617684;--bg:#f3f7f8;--line:#dce7ea;--white:#fff;--soft:#eaf4f5;--warn:#fff4df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Sinhala",Arial,sans-serif;line-height:1.6}
+header{background:linear-gradient(125deg,#183b52,#287da0);color:#fff;padding:18px 16px 40px}
+nav,.container{max-width:960px;margin:auto}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:1.25rem;font-weight:800;letter-spacing:.2px}.lang{background:#ffffff18;color:#fff;border:1px solid #ffffff90;border-radius:10px;padding:9px 13px;font-weight:700}
+.hero{max-width:960px;margin:30px auto 0}.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.25;margin:0 0 10px}.hero p{max-width:690px;color:#e4f1f4;margin:0}
+.container{padding:22px 16px 52px}.notice{background:var(--warn);border:1px solid #eed9a8;color:#604b22;padding:14px 16px;border-radius:14px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px #173c5b0a}
+.icon{font-size:1.8rem}.card h2{margin:5px 0}.muted,small{color:var(--muted)}button{border:0;border-radius:11px;padding:12px 17px;background:var(--blue);color:white;font-size:1rem;font-weight:750;cursor:pointer}
+button.secondary{background:#e9f1f4;color:#244c60}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #7bc4db;outline-offset:3px}
+.hidden{display:none!important}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.progress{height:8px;background:#e7eef0;border-radius:20px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;width:0;background:var(--teal);transition:width .2s}
+.question{font-size:1.12rem;font-weight:750;margin:14px 0}.answers{display:grid;gap:10px}.answer{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.answer:has(input:checked){background:#eff8f8;border-color:var(--teal)}.answer input{accent-color:var(--teal);width:18px;height:18px;margin-top:4px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.actions button{min-width:110px}.score{font-size:2.35rem;font-weight:850;color:var(--blue)}.resultbox{background:var(--soft);padding:16px;border-radius:14px;margin:14px 0}.tag{display:inline-block;padding:4px 10px;border-radius:99px;background:#e7f1f5;color:#22536a;font-weight:750;font-size:.9rem}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}.footer{max-width:960px;margin:auto;text-align:center;color:var(--muted);padding:22px 16px;font-size:.9rem}
+a{color:#176b91}.fine{font-size:.9rem}.resultActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:520px){.card,.panel{padding:17px}.actions button{flex:1}}
+@media print{header,.notice,.resultActions,.footer{display:none!important}body{background:#fff}.container{padding:0}.panel{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="brand">🧠 MindCare</div><button class="lang" id="langBtn" type="button">English</button></nav>
+<div class="hero">
+<h1 id="heroTitle">ඔබේ මානසික සුවතාවය ගැන සැලකිලිමත් වෙමු</h1>
+<p id="heroSub">ඔබට දැනෙන ආතතිය සහ මනෝභාවය ගැන මොහොතක් සිතා බලන්න. මෙම පරීක්ෂණ ඔබට ඔබේ හැඟීම් තේරුම් ගැනීමට උපකාරී වන ආරම්භක පියවරකි.</p>
+</div>
+</header>
+<main class="container">
+<div class="notice" id="notice"><strong>වැදගත්:</strong> මෙය වෛද්‍ය රෝග නිර්ණයක් නොවේ. අන්තර්ජාලයේ ස්වයං-පරීක්ෂණයකින් මානසික රෝගයක් තහවුරු කළ නොහැක. ප්‍රතිඵලය ගැන කනස්සල්ලක් ඇත්නම් සුදුසුකම් ලත් සෞඛ්‍ය වෘත්තිකයෙකු සමඟ කතා කරන්න.</div>
+<section id="home">
+<div class="grid">
+<article class="card">
+<div class="icon">🌿</div><h2 id="stressTitle">Stress self-check</h2>
+<p id="stressDesc">පසුගිය සති 2 තුළ ඔබට දැනුණු ආතතිය පිළිබඳ ප්‍රශ්න 6ක්. මෙය ස්වයං-ආවර්ජනය සඳහා සකස් කළ ප්‍රශ්නාවලියක් පමණි; සායනික පරීක්ෂණයක් නොවේ.</p>
+<button id="stressStart" onclick="start('stress')">ආරම්භ කරන්න</button>
+</article>
+<article class="card">
+<div class="icon">💙</div><h2 id="moodTitle">Depression symptom check (PHQ-2)</h2>
+<p id="moodDesc">PHQ-2 මූලික screening ප්‍රශ්න 2ක්. එය විෂාදය හඳුනාගැනීමක් නොව, තවදුරටත් ඇගයීමක් අවශ්‍යද යන්න සලකා බැලීමට උපකාරී වේ.</p>
+<button id="moodStart" onclick="start('mood')">ආරම්භ කරන්න</button>
+</article>
+</div>
+<p class="fine muted" id="privacy">🔒 ඔබේ පිළිතුරු මෙම වෙබ් පිටුවෙන් පිටතට යවන්නේ නැත. ඒවා database එකක හෝ browser storage එකක සුරැකෙන්නේ නැත.</p>
+<hr>
+<p class="fine muted" id="ageNote">මෙම වෙබ් අඩවිය අධ්‍යාපනික තොරතුරු සඳහාය. වයස අවුරුදු 18ට අඩු අයෙකුට ප්‍රතිඵල ගැන කනස්සල්ලක් ඇත්නම් විශ්වාසවන්ත වැඩිහිටියෙකු සහ සෞඛ්‍ය වෘත්තිකයෙකු සමඟ කතා කරන්න.</p>
+</section>
+<section id="quiz" class="panel hidden" aria-live="polite">
+<div class="topline"><strong id="quizTitle"></strong><span id="counter" class="muted"></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="qText" class="question"></div><div id="answers" class="answers"></div>
+<div class="actions"><button class="secondary" id="backBtn" onclick="previous()">ආපසු</button><button id="nextBtn" onclick="next()">ඊළඟ</button></div>
+</section>
+<section id="result" class="panel hidden" aria-live="polite">
+<h2 id="resultTitle">ඔබේ ප්‍රතිඵල සාරාංශය</h2><div class="score" id="score"></div>
+<div class="resultbox"><span class="tag" id="level"></span><p id="resultText"></p></div>
+<p id="resultAdvice"></p><p class="fine muted" id="resultCaution"></p>
+<div class="resultActions"><button onclick="window.print()" id="printBtn">ප්‍රතිඵලය Print කරන්න</button><button class="secondary" onclick="reset()" id="againBtn">මුල් පිටුවට යන්න</button></div>
+</section>
+</main>
+<footer class="footer">MindCare · Educational self-check · Not a diagnosis · No answers are stored</footer>
+<script>
+const T={
+si:{
+scale:["කවදාවත් නැහැ","දින කිහිපයකදී","සතියේ දින අඩකට වඩා","සෑම දිනකම හෝ ආසන්නව"],
+stress:[
+"පසුගිය සති 2 තුළ ඔබට එකවර වැඩි දේවල් සිදුවන බවක් හෝ අධික බරක් දැනුණාද?",
+"ඔබට වැදගත් දේවල් පාලනය කරගැනීමට අපහසු බවක් දැනුණාද?",
+"දෛනික ගැටලු නිසා ඔබට සන්සුන් වීමට අපහසු වුණාද?",
+"විවේක ගැනීමට කාලය සොයාගැනීම අපහසු වුණාද?",
+"ආතතිය නිසා ඔබේ අවධානය හෝ දෛනික කටයුතු බාධා වුණාද?",
+"ඔබට සහාය හෝ විවේකය අවශ්‍ය බව දැනුණාද?"
+],
+mood:[
+"පසුගිය සති 2 තුළ ඔබට දේවල් කිරීමට ඇති උනන්දුව හෝ සතුට අඩු වී තිබුණාද?",
+"පසුගිය සති 2 තුළ ඔබට දුකක්, මානසික අවපීඩනයක් හෝ බලාපොරොත්තු රහිත බවක් දැනුණාද?"
+],
+labels:["කලාතුරකින්","සමහර විට","බොහෝ විට"],
+resultTitle:"ඔබේ ප්‍රතිඵල සාරාංශය",
+stressIntro:"මෙය ඔබේ ස්වයං-ආවර්ජන ලකුණු පමණි. මෙම ප්‍රශ්නාවලියට සායනිකව තහවුරු කළ cut-off අගයක් හෝ රෝග මට්ටම් නොමැත.",
+moodPositive:"PHQ-2 ලකුණු 3 හෝ ඊට වැඩි නම් එය positive screening result එකක් ලෙස සැලකේ. එයින් විෂාදය ඇති බව තහවුරු නොවේ; සුදුසුකම් ලත් වෘත්තිකයෙකු සමඟ තවදුරටත් ඇගයීමක් කිරීම සුදුසුය.",
+moodNegative:"PHQ-2 ලකුණු 3ට අඩු වීමෙන් විෂාදය සම්පූර්ණයෙන් බැහැර කළ නොහැක. ඔබට අපහසුතාවයක් දිගටම පවතී නම් වෘත්තිකයෙකු සමඟ කතා කරන්න.",
+advice:"ඔබේ හැඟීම් ගැන විශ්වාසවන්ත පුද්ගලයෙකු සමඟ කතා කිරීම සහ අවශ්‍ය විට සෞඛ්‍ය වෘත්තිකයෙකුගේ සහාය ලබාගැනීම වැදගත්ය.",
+caution:"සිංහල ප්‍රශ්න මෙහි භාවිත කරන්නේ තේරුම්ගැනීමට පහසු පරිවර්තන ලෙසය; ඒවා වෙනම සිංහල ජනගහනයක සායනිකව වලංගු කර නැත. PHQ-2 යනු මූලික screening මෙවලමක් පමණි."
+},
+en:{
+scale:["Not at all","Several days","More than half the days","Nearly every day"],
+stress:[
+"In the past 2 weeks, have you felt that too many things were happening at once or felt overwhelming?",
+"Have you felt it was difficult to manage the important things in your life?",
+"Have everyday problems made it hard for you to feel calm?",
+"Have you found it difficult to make time to rest?",
+"Has stress interfered with your concentration or daily activities?",
+"Have you felt that you needed more support or time to rest?"
+],
+mood:[
+"Over the last 2 weeks, have you had little interest or pleasure in doing things?",
+"Over the last 2 weeks, have you felt down, depressed, or hopeless?"
+],
+labels:["Rarely","Sometimes","Often"],
+resultTitle:"Your check-in summary",
+stressIntro:"This is a personal reflection score only. This questionnaire has no clinically validated cut-off points or severity categories.",
+moodPositive:"A PHQ-2 score of 3 or more is considered a positive screen. It does not confirm depression; a qualified professional should assess further.",
+moodNegative:"A PHQ-2 score below 3 does not completely rule out depression. If you continue to struggle, speak with a health professional.",
+advice:"Talking with someone you trust and seeking support from a qualified health professional when needed can help.",
+caution:"The Sinhala questions are plain-language draft translations and have not been separately validated in a Sinhala-speaking population. PHQ-2 is an initial screening tool only."
+}
+};
+let lang='si',kind='',idx=0,answers=[];
+const $=id=>document.getElementById(id);
+function tx(id,si,en){$(id).textContent=lang==='si'?si:en}
+function setStatic(){
+$('langBtn').textContent=lang==='si'?'English':'සිංහල';
+tx('heroTitle','ඔබේ මානසික සුවතාවය ගැන සැලකිලිමත් වෙමු','Take a moment for your mental wellbeing');
+tx('heroSub','ඔබට දැනෙන ආතතිය සහ මනෝභාවය ගැන මොහොතක් සිතා බලන්න. මෙම පරීක්ෂණ ඔබට ඔබේ හැඟීම් තේරුම් ගැනීමට උපකාරී වන ආරම්භක පියවරකි.','Reflect on your recent stress and mood. These check-ins are a starting point for understanding how you feel.');
+tx('notice','වැදගත්: මෙය වෛද්‍ය රෝග නිර්ණයක් නොවේ. අන්තර්ජාලයේ ස්වයං-පරීක්ෂණයකින් මානසික රෝගයක් තහවුරු කළ නොහැක. ප්‍රතිඵලය ගැන කනස්සල්ලක් ඇත්නම් සුදුසුකම් ලත් සෞඛ්‍ය වෘත්තිකයෙකු සමඟ කතා කරන්න.','Important: This is not a medical diagnosis. An online self-check cannot confirm a mental health condition. If you are concerned about your result, speak with a qualified health professional.');
+tx('stressTitle','Stress self-check','Stress self-check');
+tx('stressDesc','පසුගිය සති 2 තුළ ඔබට දැනුණු ආතතිය පිළිබඳ ප්‍රශ්න 6ක්. මෙය ස්වයං-ආවර්ජනය සඳහා සකස් කළ ප්‍රශ්නාවලියක් පමණි; සායනික පරීක්ෂණයක් නොවේ.','6 reflection questions about stress over the past 2 weeks. This is not a clinical scale.');
+tx('moodTitle','Depression symptom check (PHQ-2)','Depression symptom check (PHQ-2)');
+tx('moodDesc','PHQ-2 මූලික screening ප්‍රශ්න 2ක්. එය විෂාදය හඳුනාගැනීමක් නොව, තවදුරටත් ඇගයීමක් අවශ්‍යද යන්න සලකා බැලීමට උපකාරී වේ.','Two PHQ-2 screening questions. This does not diagnose depression; it can indicate whether further assessment may be useful.');
+tx('stressStart','ආරම්භ කරන්න','Start check-in');tx('moodStart','ආරම්භ කරන්න','Start check-in');
+tx('privacy','🔒 ඔබේ පිළිතුරු මෙම වෙබ් පිටුවෙන් පිටතට යවන්නේ නැත. ඒවා database එකක හෝ browser storage එකක සුරැකෙන්නේ නැත.','🔒 Your answers are not sent anywhere or saved in a database or browser storage.');
+tx('ageNote','මෙම වෙබ් අඩවිය අධ්‍යාපනික තොරතුරු සඳහාය. වයස අවුරුදු 18ට අඩු අයෙකුට ප්‍රතිඵල ගැන කනස්සල්ලක් ඇත්නම් විශ්වාසවන්ත වැඩිහිටියෙකු සහ සෞඛ්‍ය වෘත්තිකයෙකු සමඟ කතා කරන්න.','This website is educational. If you are under 18 and concerned about your result, talk with a trusted adult and a health professional.');
+tx('backBtn','ආපසු','Back');tx('againBtn','මුල් පිටුවට යන්න','Back to home');tx('printBtn','ප්‍රතිඵලය Print කරන්න','Print result');
+}
+$('langBtn').addEventListener('click',()=>{lang=lang==='si'?'en':'si';setStatic();if(!$('quiz').classList.contains('hidden'))renderQ();if(!$('result').classList.contains('hidden'))renderResult()});
+function start(k){kind=k;idx=0;answers=Array((k==='stress'?6:2)).fill(null);$('home').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');renderQ()}
+function renderQ(){
+const list=T[lang][kind];$('quizTitle').textContent=kind==='stress'?'Stress self-check':'PHQ-2 check-in';
+$('counter').textContent=(idx+1)+' / '+list.length;$('bar').style.width=((idx+1)/list.length*100)+'%';$('qText').textContent=list[idx];$('answers').innerHTML='';
+T[lang].scale.forEach((label,n)=>{let l=document.createElement('label');l.className='answer';let r=document.createElement('input');r.type='radio';r.name='response';r.value=n;r.checked=answers[idx]===n;r.addEventListener('change',()=>answers[idx]=n);l.append(r,document.createTextNode(label));$('answers').append(l)});
+$('backBtn').disabled=idx===0;$('nextBtn').textContent=idx===list.length-1?(lang==='si'?'ප්‍රතිඵල බලන්න':'View result'):(lang==='si'?'ඊළඟ':'Next');
+}
+function next(){if(answers[idx]===null){alert(lang==='si'?'කරුණාකර පිළිතුරක් තෝරන්න.':'Please choose an answer.');return}if(idx<answers.length-1){idx++;renderQ()}else{$('quiz').classList.add('hidden');$('result').classList.remove('hidden');renderResult()}}
+function previous(){if(idx>0){idx--;renderQ()}}
+function renderResult(){
+const sum=answers.reduce((a,b)=>a+b,0),d=T[lang];$('resultTitle').textContent=d.resultTitle;$('score').textContent=sum+' / '+(answers.length*3);
+if(kind==='stress'){
+$('level').textContent=lang==='si'?'ස්වයං-ආවර්ජන ලකුණු':'Reflection score';
+$('resultText').textContent=d.stressIntro;$('resultAdvice').textContent=d.advice;$('resultCaution').textContent=d.caution;
+}else{
+$('level').textContent=sum>=3?(lang==='si'?'තවදුරටත් ඇගයීම සලකා බලන්න':'Further assessment recommended'):(lang==='si'?'මෙම screening සීමාවට පහළයි':'Below the screening threshold');
+$('resultText').textContent=sum>=3?d.moodPositive:d.moodNegative;$('resultAdvice').textContent=d.advice;$('resultCaution').textContent=d.caution;
+}
+}
+function reset(){$('result').classList.add('hidden');$('quiz').classList.add('hidden');$('home').classList.remove('hidden');}
+setStatic();
+</script>
+</body></html>
